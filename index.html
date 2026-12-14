@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Clínica Quatis, em Quatis/RJ. Agende seu horário pelo WhatsApp: (24) 98158-5658. Segunda a sexta, 9h às 19h; sábado, 8h às 12h." />
+    <link rel="icon" href="data:," />
+    <title>Clínica Quatis — Agende pelo WhatsApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --blue: #0b63ce;
+        --blue-dark: #084a9e;
+        --navy: #0a2a4a;
+        --green: #00a651;
+        --green-dark: #00873f;
+        --ink: #16324f;
+        --muted: #5b7186;
+        --bg: #ffffff;
+        --bg-soft: #f2f7fb;
+        --line: #dde8f1;
+        --fill-bg: #fff8e1;
+        --fill-line: #d9a400;
+        --fill-ink: #7a5b00;
+        --radius: 16px;
+        --shadow: 0 10px 30px rgba(10, 42, 74, 0.08);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Manrope", system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      h1, h2, h3 { font-family: "Poppins", "Manrope", sans-serif; color: var(--navy); line-height: 1.2; margin: 0; }
+      p { margin: 0; }
+      a { color: var(--blue); }
+      .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+      section { scroll-margin-top: 84px; }
+
+      /* ---------- Header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .header-in { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+      .brand-mark {
+        width: 40px; height: 40px; flex: none; border-radius: 50%;
+        background: linear-gradient(145deg, var(--blue), var(--blue-dark));
+        display: grid; place-items: center; color: #fff;
+      }
+      .brand-name { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--blue); letter-spacing: -0.01em; }
+      .brand-sub { display: block; font-family: "Manrope", sans-serif; font-weight: 600; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+      nav.main { display: flex; gap: 4px; }
+      nav.main a {
+        color: var(--ink); text-decoration: none; font-weight: 700; font-size: 0.92rem;
+        padding: 10px 12px; border-radius: 999px; min-height: 40px; display: inline-flex; align-items: center;
+      }
+      nav.main a:hover { background: var(--bg-soft); color: var(--blue); }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+        font-weight: 800; font-size: 0.98rem; text-decoration: none; text-align: center;
+        border-radius: 999px; padding: 13px 26px; min-height: 50px;
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+      .btn svg { flex: none; }
+      .btn-green { background: var(--green); color: #fff; box-shadow: 0 8px 20px rgba(0, 166, 81, 0.28); }
+      .btn-green:hover { background: var(--green-dark); }
+      .btn-outline { background: #fff; color: var(--blue); border: 2px solid var(--line); }
+      .btn-outline:hover { border-color: var(--blue); }
+      .btn-white { background: #fff; color: var(--blue); box-shadow: 0 8px 20px rgba(4, 40, 84, 0.22); }
+      .btn-white:hover { background: #eaf3fd; }
+      .btn-sm { padding: 10px 20px; min-height: 44px; font-size: 0.92rem; }
+      .btn-block { width: 100%; }
+
+      /* ---------- Blue strip ---------- */
+      .strip { background: linear-gradient(90deg, var(--blue-dark), var(--blue) 55%, #2f83dd); color: #fff; }
+      .strip-in {
+        display: flex; align-items: center; justify-content: center; gap: 14px 22px; flex-wrap: wrap;
+        padding: 14px 20px; text-align: center;
+      }
+      .strip p { font-weight: 800; letter-spacing: 0.04em; font-size: 0.92rem; text-transform: uppercase; }
+      .strip .btn { min-height: 44px; padding: 10px 24px; }
+      .open-badge {
+        display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 0.85rem;
+        background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.35);
+        padding: 6px 14px; border-radius: 999px; text-transform: none; letter-spacing: 0;
+      }
+      .open-dot { width: 9px; height: 9px; border-radius: 50%; background: #ffd23e; flex: none; }
+      .open-dot.on { background: #3dff8e; box-shadow: 0 0 0 4px rgba(61, 255, 142, 0.25); }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 54px 0 44px; text-align: center; }
+      .hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 800; max-width: 780px; margin: 0 auto; letter-spacing: -0.015em; }
+      .hero h1 .accent { color: var(--blue); }
+      .hero .sub { max-width: 640px; margin: 18px auto 0; font-size: 1.08rem; color: var(--muted); }
+      .hero .sub strong { color: var(--ink); }
+      .hero-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+      .hero-ctas .btn { font-size: 1.05rem; padding: 15px 32px; min-height: 56px; }
+      .hero-note { margin-top: 14px; font-size: 0.92rem; color: var(--muted); font-weight: 600; }
+
+      .photo-slot {
+        position: relative; border-radius: 20px; overflow: hidden;
+        background:
+          radial-gradient(560px 300px at 85% -10%, rgba(47, 131, 221, 0.35), transparent 60%),
+          radial-gradient(480px 280px at 8% 110%, rgba(0, 166, 81, 0.22), transparent 60%),
+          linear-gradient(150deg, #e8f2fc, #d7e9f9);
+        display: grid; place-items: center; text-align: center; padding: 28px;
+      }
+      .photo-slot .slot-icon { color: rgba(11, 99, 206, 0.4); margin-bottom: 12px; }
+      .hero-media { max-width: 860px; margin: 36px auto 0; aspect-ratio: 16 / 8.2; box-shadow: var(--shadow); }
+
+      .fill {
+        display: inline-block; background: var(--fill-bg); color: var(--fill-ink);
+        border: 1.5px dashed var(--fill-line); border-radius: 8px;
+        padding: 3px 10px; font-weight: 700; font-size: 0.88rem; line-height: 1.45;
+      }
+      .fill-block { display: block; padding: 10px 14px; }
+
+      .hero-pills {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+        max-width: 860px; margin: 16px auto 0; text-align: left;
+      }
+      .pill-card {
+        display: flex; align-items: center; gap: 10px; background: #fff;
+        border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+        font-weight: 700; font-size: 0.94rem; color: var(--navy);
+      }
+      .pill-card svg { color: var(--green); flex: none; }
+      .pill-card small { display: block; font-weight: 600; color: var(--muted); font-size: 0.82rem; }
+
+      /* ---------- Sections ---------- */
+      .section { padding: 64px 0; }
+      .section-soft { background: var(--bg-soft); }
+      .section-head { text-align: center; max-width: 680px; margin: 0 auto 38px; }
+      .section-head h2 { font-size: clamp(1.55rem, 3.6vw, 2.1rem); font-weight: 800; letter-spacing: -0.01em; }
+      .section-head p { margin-top: 10px; color: var(--muted); font-size: 1.02rem; }
+      .editor-note { margin-top: 14px; }
+
+      /* Steps */
+      .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; }
+      .step-num {
+        width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+        background: var(--blue); color: #fff; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.05rem;
+        margin-bottom: 14px;
+      }
+      .step h3 { font-size: 1.08rem; margin-bottom: 6px; }
+      .step p { color: var(--muted); font-size: 0.96rem; }
+
+      /* Services */
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .card {
+        background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; display: flex; flex-direction: column;
+      }
+      .card .photo-slot { border-radius: 0; aspect-ratio: 4 / 2.7; padding: 18px; }
+      .card-body { padding: 20px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+      .card-body h3 { font-size: 1.08rem; }
+      .card-body .fill-title { font-size: 1rem; }
+      .card-desc { color: var(--muted); font-size: 0.95rem; margin-top: 10px; }
+      .checklist { list-style: none; margin: 14px 0 20px; padding: 0; display: grid; gap: 8px; }
+      .checklist li { display: flex; gap: 9px; align-items: flex-start; font-size: 0.94rem; color: var(--ink); }
+      .checklist svg { color: var(--green); flex: none; margin-top: 3px; }
+      .card-body .btn { margin-top: auto; }
+
+      /* Team */
+      .team { display: grid; grid-template-columns: 380px 1fr; gap: 40px; align-items: center; max-width: 960px; margin: 0 auto; }
+      .team .photo-slot { aspect-ratio: 4 / 4.6; box-shadow: var(--shadow); }
+      .team h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 800; }
+      .team .role { color: var(--green-dark); font-weight: 800; margin-top: 8px; font-size: 1rem; }
+      .team .cro { color: var(--muted); font-weight: 700; font-size: 0.92rem; margin-top: 2px; }
+      .team .bio { margin-top: 18px; }
+      .team .btn { margin-top: 22px; }
+
+      /* Testimonials */
+      .quote-card { padding: 26px 24px 22px; }
+      .quote-mark { font-family: "Poppins", sans-serif; font-size: 2.6rem; line-height: 0.6; color: var(--blue); display: block; margin-bottom: 16px; }
+      .quote-card .fill-block { min-height: 96px; }
+      .quote-who { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+      /* Contact */
+      .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 880px; margin: 0 auto; }
+      .info-card {
+        display: flex; gap: 14px; align-items: flex-start; background: #fff;
+        border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+      }
+      .info-card .ic {
+        width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center;
+        background: #e8f2fc; color: var(--blue);
+      }
+      .info-card h3 { font-size: 0.98rem; margin-bottom: 3px; }
+      .info-card p { color: var(--muted); font-size: 0.95rem; }
+      .info-card p strong { color: var(--ink); }
+      .info-card a { font-weight: 800; text-decoration: none; }
+      .info-card a:hover { text-decoration: underline; }
+      .contact-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+
+      /* Final CTA */
+      .final-cta {
+        background: linear-gradient(120deg, var(--blue-dark), var(--blue) 60%, #2f83dd);
+        border-radius: 24px; color: #fff; text-align: center; padding: 48px 28px;
+      }
+      .final-cta h2 { color: #fff; font-size: clamp(1.5rem, 3.6vw, 2.1rem); font-weight: 800; }
+      .final-cta p { margin: 12px auto 26px; max-width: 540px; color: rgba(255, 255, 255, 0.88); font-size: 1.02rem; }
+      .final-cta .btn { font-size: 1.05rem; padding: 15px 34px; min-height: 56px; }
+
+      /* Footer */
+      footer { background: #eef4fa; border-top: 1px solid var(--line); padding: 48px 0 0; }
+      .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 36px; padding-bottom: 36px; }
+      .footer-brand .brand-name { font-size: 1.3rem; }
+      .footer-brand p { color: var(--muted); font-size: 0.94rem; margin-top: 12px; max-width: 320px; }
+      footer h3 { font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
+      .footer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 0.95rem; color: var(--muted); }
+      .footer-list li { display: flex; gap: 9px; align-items: flex-start; }
+      .footer-list svg { color: var(--blue); flex: none; margin-top: 3px; }
+      .footer-list a { color: var(--muted); text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; min-height: 32px; }
+      .footer-list a:hover { color: var(--blue); }
+      .footer-bottom { border-top: 1px solid var(--line); padding: 18px 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+
+      /* Floating WhatsApp */
+      .float-wa {
+        position: fixed; right: 18px; z-index: 60;
+        bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: inline-flex; align-items: center; gap: 10px;
+        background: var(--green); color: #fff; text-decoration: none; font-weight: 800; font-size: 0.98rem;
+        padding: 14px 22px; min-height: 56px; border-radius: 999px;
+        box-shadow: 0 12px 28px rgba(0, 120, 58, 0.4);
+      }
+      .float-wa:hover { background: var(--green-dark); }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 920px) {
+        nav.main { display: none; }
+        .grid-3 { grid-template-columns: repeat(2, 1fr); }
+        .team { grid-template-columns: 1fr; max-width: 560px; text-align: center; }
+        .team .photo-slot { aspect-ratio: 4 / 3.4; }
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 640px) {
+        body { padding-bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .brand-sub { display: none; }
+        .header-cta .btn-label-long { display: none; }
+        .hero { padding: 38px 0 36px; }
+        .hero-media { aspect-ratio: 4 / 3; }
+        .hero-pills { grid-template-columns: 1fr; }
+        .steps { grid-template-columns: 1fr; }
+        .grid-3 { grid-template-columns: 1fr; }
+        .info-grid { grid-template-columns: 1fr; }
+        .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+        .section { padding: 48px 0; }
+        .hero-ctas .btn, .contact-ctas .btn { width: 100%; }
+        .float-wa { left: 16px; right: 16px; justify-content: center; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ===== Header ===== -->
+    <header>
+      <div class="wrap header-in">
+        <a class="brand" href="#" aria-label="Clínica Quatis — início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2c-1.5-1-3-1.5-4.4-1.5C4.9 1.7 3 3.7 3 6.4c0 1.8.7 3.2 1.2 4.9.5 1.6.8 3.4 1 5.2.2 1.7.4 3.4.8 4.9.2.9 1.4 1.1 1.9.3.9-1.4 1.3-3.4 2-4.9.3-.7.8-1.1 1.5-1.1s1.2.4 1.5 1.1c.7 1.5 1.1 3.5 2 4.9.5.8 1.7.6 1.9-.3.4-1.5.6-3.2.8-4.9.2-1.8.5-3.6 1-5.2.5-1.7 1.2-3.1 1.2-4.9 0-2.7-1.9-4.7-4.6-4.7-1.4 0-2.9.5-4.4 1.5Z"/></svg>
+          </span>
+          <span>
+            <span class="brand-name">Clínica Quatis</span>
+            <span class="brand-sub">Quatis · RJ</span>
+          </span>
+        </a>
+        <nav class="main" aria-label="Navegação principal">
+          <a href="#servicos">Serviços</a>
+          <a href="#equipe">Equipe</a>
+          <a href="#depoimentos">Depoimentos</a>
+          <a href="#contato">Contato</a>
+        </nav>
+        <a class="btn btn-green btn-sm header-cta" href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20agendar%20um%20hor%C3%A1rio.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Agendar<span class="btn-label-long">&nbsp;no WhatsApp</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- ===== Blue strip ===== -->
+    <div class="strip">
+      <div class="wrap strip-in">
+        <p>Agendamento pelo WhatsApp</p>
+        <span class="open-badge"><span class="open-dot" id="open-dot" aria-hidden="true"></span><span id="open-text">Seg a sex, 9h às 19h · Sáb, 8h às 12h</span></span>
+        <a class="btn btn-white" href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20agendar%20um%20hor%C3%A1rio.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Chamar no WhatsApp · (24) 98158-5658
+        </a>
+      </div>
+    </div>
+
+    <main>
+      <!-- ===== Hero ===== -->
+      <section class="hero">
+        <div class="wrap">
+          <h1>Cuidado com o seu sorriso, <span class="accent">aqui em Quatis</span></h1>
+          <p class="sub">A <strong>Clínica Quatis</strong> fica na Av. Euclides Alves Guimarães Cotia, nº 52, Loja 03. Chame no WhatsApp, tire sua dúvida e <strong>escolha um horário</strong> para o seu atendimento.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-green" href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20agendar%20um%20hor%C3%A1rio.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Agendar pelo WhatsApp
+            </a>
+            <a class="btn btn-outline" href="#servicos">Ver serviços</a>
+          </div>
+          <p class="hero-note">(24) 98158-5658 · Segunda a sexta, 9h às 19h · Sábado, 8h às 12h</p>
+
+          <div class="photo-slot hero-media" role="img" aria-label="Espaço reservado para foto da clínica ou da equipe">
+            <div>
+              <svg class="slot-icon" width="64" height="64" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-1.5-1-3-1.5-4.4-1.5C4.9 1.7 3 3.7 3 6.4c0 1.8.7 3.2 1.2 4.9.5 1.6.8 3.4 1 5.2.2 1.7.4 3.4.8 4.9.2.9 1.4 1.1 1.9.3.9-1.4 1.3-3.4 2-4.9.3-.7.8-1.1 1.5-1.1s1.2.4 1.5 1.1c.7 1.5 1.1 3.5 2 4.9.5.8 1.7.6 1.9-.3.4-1.5.6-3.2.8-4.9.2-1.8.5-3.6 1-5.2.5-1.7 1.2-3.1 1.2-4.9 0-2.7-1.9-4.7-4.6-4.7-1.4 0-2.9.5-4.4 1.5Z"/></svg>
+              <div><span class="fill">[PREENCHER: foto da clínica ou da equipe]</span></div>
+            </div>
+          </div>
+
+          <div class="hero-pills">
+            <div class="pill-card">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Segunda a sexta<small>9h às 19h</small></span>
+            </div>
+            <div class="pill-card">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Sábado<small>8h às 12h</small></span>
+            </div>
+            <div class="pill-card">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Agendamento direto<small>pelo WhatsApp</small></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Como agendar ===== -->
+      <section class="section" style="padding-top: 8px;">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Agendar é simples</h2>
+            <p>Sem cadastro e sem sair de casa: o agendamento é feito direto na conversa do WhatsApp.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num" aria-hidden="true">1</div>
+              <h3>Chame no WhatsApp</h3>
+              <p>Toque em qualquer botão verde desta página. A mensagem já vai pronta, é só enviar.</p>
+            </div>
+            <div class="step">
+              <div class="step-num" aria-hidden="true">2</div>
+              <h3>Conte o que você precisa</h3>
+              <p>Explique sua dúvida ou o que está sentindo, para a equipe entender o seu caso.</p>
+            </div>
+            <div class="step">
+              <div class="step-num" aria-hidden="true">3</div>
+              <h3>Escolha dia e horário</h3>
+              <p>Combine o melhor momento dentro do horário de funcionamento: seg a sex, 9h às 19h; sáb, 8h às 12h.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Serviços ===== -->
+      <section class="section section-soft" id="servicos">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Serviços</h2>
+            <p>Conheça os atendimentos da clínica e fale direto no WhatsApp para agendar.</p>
+            <p class="editor-note"><span class="fill">[PREENCHER: confirmar os serviços reais da clínica nos espaços abaixo]</span></p>
+          </div>
+          <div class="grid-3">
+
+            <article class="card">
+              <div class="photo-slot" role="img" aria-label="Espaço reservado para foto do serviço 1">
+                <div>
+                  <svg class="slot-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                  <div><span class="fill">[PREENCHER: foto do serviço 1]</span></div>
+                </div>
+              </div>
+              <div class="card-body">
+                <h3><span class="fill fill-title">[PREENCHER: serviço 1]</span></h3>
+                <p class="card-desc"><span class="fill fill-block">[PREENCHER: descrição curta do serviço, em uma ou duas linhas]</span></p>
+                <ul class="checklist">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                </ul>
+                <a class="btn btn-green btn-block" href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20e%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="photo-slot" role="img" aria-label="Espaço reservado para foto do serviço 2">
+                <div>
+                  <svg class="slot-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                  <div><span class="fill">[PREENCHER: foto do serviço 2]</span></div>
+                </div>
+              </div>
+              <div class="card-body">
+                <h3><span class="fill fill-title">[PREENCHER: serviço 2]</span></h3>
+                <p class="card-desc"><span class="fill fill-block">[PREENCHER: descrição curta do serviço, em uma ou duas linhas]</span></p>
+                <ul class="checklist">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                </ul>
+                <a class="btn btn-green btn-block" href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20e%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="photo-slot" role="img" aria-label="Espaço reservado para foto do serviço 3">
+                <div>
+                  <svg class="slot-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                  <div><span class="fill">[PREENCHER: foto do serviço 3]</span></div>
+                </div>
+              </div>
+              <div class="card-body">
+                <h3><span class="fill fill-title">[PREENCHER: serviço 3]</span></h3>
+                <p class="card-desc"><span class="fill fill-block">[PREENCHER: descrição curta do serviço, em uma ou duas linhas]</span></p>
+                <ul class="checklist">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                </ul>
+                <a class="btn btn-green btn-block" href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20e%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="photo-slot" role="img" aria-label="Espaço reservado para foto do serviço 4">
+                <div>
+                  <svg class="slot-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                  <div><span class="fill">[PREENCHER: foto do serviço 4]</span></div>
+                </div>
+              </div>
+              <div class="card-body">
+                <h3><span class="fill fill-title">[PREENCHER: serviço 4]</span></h3>
+                <p class="card-desc"><span class="fill fill-block">[PREENCHER: descrição curta do serviço, em uma ou duas linhas]</span></p>
+                <ul class="checklist">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                </ul>
+                <a class="btn btn-green btn-block" href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20e%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="photo-slot" role="img" aria-label="Espaço reservado para foto do serviço 5">
+                <div>
+                  <svg class="slot-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                  <div><span class="fill">[PREENCHER: foto do serviço 5]</span></div>
+                </div>
+              </div>
+              <div class="card-body">
+                <h3><span class="fill fill-title">[PREENCHER: serviço 5]</span></h3>
+                <p class="card-desc"><span class="fill fill-block">[PREENCHER: descrição curta do serviço, em uma ou duas linhas]</span></p>
+                <ul class="checklist">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                </ul>
+                <a class="btn btn-green btn-block" href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20e%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="photo-slot" role="img" aria-label="Espaço reservado para foto do serviço 6">
+                <div>
+                  <svg class="slot-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                  <div><span class="fill">[PREENCHER: foto do serviço 6]</span></div>
+                </div>
+              </div>
+              <div class="card-body">
+                <h3><span class="fill fill-title">[PREENCHER: serviço 6]</span></h3>
+                <p class="card-desc"><span class="fill fill-block">[PREENCHER: descrição curta do serviço, em uma ou duas linhas]</span></p>
+                <ul class="checklist">
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                  <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="fill">[PREENCHER: detalhe do serviço]</span></li>
+                </ul>
+                <a class="btn btn-green btn-block" href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20saber%20mais%20sobre%20os%20servi%C3%A7os%20e%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Equipe ===== -->
+      <section class="section" id="equipe">
+        <div class="wrap">
+          <div class="team">
+            <div class="photo-slot" role="img" aria-label="Espaço reservado para foto do responsável técnico ou da equipe">
+              <div>
+                <svg class="slot-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <div><span class="fill">[PREENCHER: foto do responsável ou da equipe]</span></div>
+              </div>
+            </div>
+            <div>
+              <h2>Arthur Rivelline Ayres</h2>
+              <p class="role">Responsável técnico</p>
+              <p class="cro">CRO-RJ 43836</p>
+              <p class="bio"><span class="fill fill-block">[PREENCHER: apresentação do responsável e da equipe — formação, especialidades e como é o atendimento na clínica]</span></p>
+              <a class="btn btn-green" href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20agendar%20um%20hor%C3%A1rio.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Depoimentos ===== -->
+      <section class="section section-soft" id="depoimentos">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Quem já foi atendido</h2>
+            <p>Depoimentos de pacientes da Clínica Quatis.</p>
+            <p class="editor-note"><span class="fill">[PREENCHER: depoimentos reais de pacientes, com autorização]</span></p>
+          </div>
+          <div class="grid-3">
+            <article class="card quote-card">
+              <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+              <span class="fill fill-block">[PREENCHER: depoimento real do paciente]</span>
+              <p class="quote-who"><span class="fill">[PREENCHER: nome do paciente]</span></p>
+            </article>
+            <article class="card quote-card">
+              <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+              <span class="fill fill-block">[PREENCHER: depoimento real do paciente]</span>
+              <p class="quote-who"><span class="fill">[PREENCHER: nome do paciente]</span></p>
+            </article>
+            <article class="card quote-card">
+              <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+              <span class="fill fill-block">[PREENCHER: depoimento real do paciente]</span>
+              <p class="quote-who"><span class="fill">[PREENCHER: nome do paciente]</span></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Contato ===== -->
+      <section class="section" id="contato">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>A clínica</h2>
+            <p>Endereço, horários e canais de contato da Clínica Quatis.</p>
+          </div>
+          <div class="info-grid">
+            <div class="info-card">
+              <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <div>
+                <h3>Endereço</h3>
+                <p>Av. Euclides Alves Guimarães Cotia, nº 52, Loja 03<br />Quatis/RJ</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+              <div>
+                <h3>WhatsApp</h3>
+                <p><a href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20agendar%20um%20hor%C3%A1rio.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">(24) 98158-5658</a><br />Agendamento e dúvidas</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+              <div>
+                <h3>Horário de funcionamento</h3>
+                <p><strong>Segunda a sexta:</strong> 9h às 19h<br /><strong>Sábado:</strong> 8h às 12h</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></span>
+              <div>
+                <h3>Instagram</h3>
+                <p><a href="https://www.instagram.com/clinicaquatis" target="_blank" rel="noopener">@clinicaquatis</a><br />Acompanhe a clínica por lá</p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-ctas">
+            <a class="btn btn-green" href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20agendar%20um%20hor%C3%A1rio.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+            <a class="btn btn-outline" href="https://www.instagram.com/clinicaquatis" target="_blank" rel="noopener">Ver o Instagram</a>
+          </div>
+
+          <div class="final-cta" style="margin-top: 56px;">
+            <h2>Quer agendar seu horário?</h2>
+            <p>Chame a Clínica Quatis no WhatsApp e escolha o melhor dia e horário para você.</p>
+            <a class="btn btn-white" href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20agendar%20um%20hor%C3%A1rio.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              Agendar agora · (24) 98158-5658
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <span class="brand-name">Clínica Quatis</span>
+            <p>Atendimento odontológico em Quatis/RJ, com agendamento direto pelo WhatsApp.</p>
+            <p style="margin-top: 10px;">Responsável técnico: Arthur Rivelline Ayres · CRO-RJ 43836</p>
+          </div>
+          <div>
+            <h3>Contato</h3>
+            <ul class="footer-list">
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Av. Euclides Alves Guimarães Cotia, nº 52, Loja 03 — Quatis/RJ</span>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <a href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20agendar%20um%20hor%C3%A1rio.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener">(24) 98158-5658</a>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+                <a href="https://www.instagram.com/clinicaquatis" target="_blank" rel="noopener">@clinicaquatis</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Atendimento</h3>
+            <ul class="footer-list">
+              <li><span>Segunda a sexta, 9h às 19h</span></li>
+              <li><span>Sábado, 8h às 12h</span></li>
+              <li><a href="#servicos">Serviços</a></li>
+              <li><a href="#equipe">Equipe</a></li>
+              <li><a href="#depoimentos">Depoimentos</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">© <span id="year">2026</span> Clínica Quatis. Todos os direitos reservados.</div>
+      </div>
+    </footer>
+
+    <!-- ===== Floating WhatsApp ===== -->
+    <a class="float-wa" href="https://wa.me/5524981585658?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Quatis%20e%20quero%20agendar%20um%20hor%C3%A1rio.%20Pode%20me%20passar%20os%20hor%C3%A1rios%20dispon%C3%ADveis%3F" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp, (24) 98158-5658">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Agendar no WhatsApp
+    </a>
+
+    <script>
+      (function () {
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Open/closed badge based on the clinic's published hours, in its own timezone.
+        // Mon–Fri 9h–19h, Sat 8h–12h, Sun closed.
+        try {
+          var parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Sao_Paulo",
+            weekday: "short",
+            hour: "numeric",
+            minute: "numeric",
+            hour12: false
+          }).formatToParts(new Date());
+          var get = function (type) {
+            for (var i = 0; i < parts.length; i++) {
+              if (parts[i].type === type) return parts[i].value;
+            }
+            return "";
+          };
+          var day = get("weekday");
+          var hour = parseInt(get("hour"), 10) % 24;
+          var minute = parseInt(get("minute"), 10);
+          var now = hour + minute / 60;
+          var open = false;
+          var closesAt = "";
+          if (day === "Sat") {
+            open = now >= 8 && now < 12;
+            closesAt = "12h";
+          } else if (day !== "Sun") {
+            open = now >= 9 && now < 19;
+            closesAt = "19h";
+          }
+          var dot = document.getElementById("open-dot");
+          var text = document.getElementById("open-text");
+          if (open) {
+            dot.classList.add("on");
+            text.textContent = "Aberto agora · fecha às " + closesAt;
+          } else {
+            text.textContent = "Fechado no momento · seg a sex, 9h às 19h · sáb, 8h às 12h";
+          }
+        } catch (e) {
+          /* Keep the static hours text already in the page. */
+        }
+      })();
+    </script>
+  </body>
+</html>
